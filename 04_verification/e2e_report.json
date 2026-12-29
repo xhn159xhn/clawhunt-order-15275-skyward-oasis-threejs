@@ -3,7 +3,7 @@
   "order_id": "15275",
   "node_version": "v22.23.5",
   "chromium_engine": "headless-chromium-swiftshader-webgl2",
-  "timestamp": "2026-12-29T07:38:44.824Z",
+  "timestamp": "2026-12-29T09:30:40.322Z",
   "passed": 12,
   "total": 12,
   "all_passed": true,
@@ -29,8 +29,8 @@
       "details": {
         "width": 1280,
         "height": 720,
-        "meanLum": 128.3,
-        "stdLum": 38.47,
+        "meanLum": 162.23,
+        "stdLum": 51.72,
         "canvasInfo": {
           "w": 1280,
           "h": 720
@@ -68,7 +68,7 @@
       "passed": true,
       "details": {
         "dStone": 14,
-        "dWater": 13,
+        "dWater": 14,
         "wGain5s": 18
       }
     },
@@ -104,7 +104,7 @@
       "passed": true,
       "details": {
         "weather": "storm",
-        "clearStormPixelDiff": 0.9632,
+        "clearStormPixelDiff": 0.9601,
         "shieldedCoreLoss5s": 16.3
       }
     },

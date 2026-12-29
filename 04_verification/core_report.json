@@ -2,7 +2,7 @@
   "suite": "Skyward Oasis: Cloudstead Core Simulation (60Hz Deterministic)",
   "order_id": "15275",
   "node_version": "v22.23.5",
-  "timestamp": "2026-12-29T07:36:09.941Z",
+  "timestamp": "2026-12-29T09:24:00.632Z",
   "passed": 9,
   "total": 9,
   "all_passed": true,
@@ -12,7 +12,7 @@
       "req_id": "REQ-03",
       "title": "Manual +14 harvest on stone_outcrop/dew_spring and passive dew_tower water generation",
       "passed": true,
-      "duration_ms": 4,
+      "duration_ms": 2,
       "metrics": {
         "manualStoneGain": 14,
         "manualWaterGain": 14,
@@ -84,7 +84,7 @@
       "req_id": "REQ-09",
       "title": "Eco-Dome reaching 100% on Cycle 3 transitions phase to victory",
       "passed": true,
-      "duration_ms": 9,
+      "duration_ms": 15,
       "metrics": {
         "phase": "victory",
         "cycle": 3,
@@ -97,7 +97,7 @@
       "req_id": "REQ-10",
       "title": "Both core collapse (coreHp=0) and 6s water depletion trigger defeat state",
       "passed": true,
-      "duration_ms": 12,
+      "duration_ms": 14,
       "metrics": {
         "caseA": "core_collapsed",
         "caseB": "water_depleted",
