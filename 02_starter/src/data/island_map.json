@@ -1,0 +1,56 @@
+{
+  "gridWidth": 16,
+  "gridHeight": 16,
+  "tileSize": 1.0,
+  "centerOffset": 7.5,
+  "elevationTiers": {
+    "outerRingY": 0.0,
+    "midTerraceY": 0.25,
+    "innerSanctuaryY": 0.5,
+    "innerSanctuaryBounds": {
+      "minX": 5,
+      "maxX": 10,
+      "minZ": 5,
+      "maxZ": 10
+    },
+    "outerRingWidth": 2
+  },
+  "core": {
+    "tiles": [
+      { "tx": 7, "tz": 7 },
+      { "tx": 8, "tz": 7 },
+      { "tx": 7, "tz": 8 },
+      { "tx": 8, "tz": 8 }
+    ],
+    "maxHp": 400,
+    "basePowerSupply": 2,
+    "clearWaterUpkeepPerSec": 1.2,
+    "stormWaterUpkeepPerSec": 2.4
+  },
+  "startingResources": {
+    "stone": 140,
+    "water": 100
+  },
+  "harvestYield": 14,
+  "waterDepletedDefeatSec": 6.0,
+  "weather": {
+    "totalCycles": 3,
+    "clearDurationSec": 20,
+    "stormDurationSec": 22,
+    "stormDamagePerSecByCycle": [8, 10, 12]
+  },
+  "deposits": [
+    { "type": "stone_outcrop", "tx": 4, "tz": 4 },
+    { "type": "stone_outcrop", "tx": 11, "tz": 4 },
+    { "type": "stone_outcrop", "tx": 4, "tz": 11 },
+    { "type": "stone_outcrop", "tx": 11, "tz": 11 },
+    { "type": "stone_outcrop", "tx": 2, "tz": 7 },
+    { "type": "stone_outcrop", "tx": 13, "tz": 8 },
+    { "type": "dew_spring", "tx": 5, "tz": 7 },
+    { "type": "dew_spring", "tx": 10, "tz": 8 },
+    { "type": "dew_spring", "tx": 7, "tz": 4 },
+    { "type": "dew_spring", "tx": 8, "tz": 11 },
+    { "type": "dew_spring", "tx": 3, "tz": 9 },
+    { "type": "dew_spring", "tx": 12, "tz": 6 }
+  ]
+}

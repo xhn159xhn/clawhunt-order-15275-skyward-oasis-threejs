@@ -1,0 +1,182 @@
+{
+  "suite": "Skyward Oasis: Cloudstead Headless Chromium SwiftShader WebGL2 CDP E2E (G01..G12)",
+  "order_id": "15275",
+  "node_version": "v22.23.5",
+  "chromium_engine": "headless-chromium-swiftshader-webgl2",
+  "timestamp": "2026-12-29T07:38:44.824Z",
+  "passed": 12,
+  "total": 12,
+  "all_passed": true,
+  "runtime_errors": {
+    "console_errors": [],
+    "page_errors": [],
+    "network_errors": [],
+    "external_requests": []
+  },
+  "artifacts": [
+    "04_verification/artifacts/01_boot_clear_island.png",
+    "04_verification/artifacts/02_build_and_hover_raycast.png",
+    "04_verification/artifacts/03_dust_storm_shielded.png",
+    "04_verification/artifacts/04_dome_progress_and_repair.png",
+    "04_verification/artifacts/05_victory_and_restart.png"
+  ],
+  "checks": [
+    {
+      "id": "G01",
+      "req_id": "REQ-01",
+      "title": "Three.js 3D floating island renders non-blank with 0 errors",
+      "passed": true,
+      "details": {
+        "width": 1280,
+        "height": 720,
+        "meanLum": 128.3,
+        "stdLum": 38.47,
+        "canvasInfo": {
+          "w": 1280,
+          "h": 720
+        },
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "networkErrors": 0,
+        "externalRequests": 0
+      }
+    },
+    {
+      "id": "G02",
+      "req_id": "REQ-02",
+      "title": "3D Raycaster hover tile detection & WASD/Q-E/Wheel camera control",
+      "passed": true,
+      "details": {
+        "hovValid": {
+          "tx": 6,
+          "tz": 6,
+          "valid": true
+        },
+        "hovInvalid": {
+          "tx": 7,
+          "tz": 7,
+          "valid": false
+        },
+        "yawDelta": 0.24,
+        "zoomDelta": 0.1
+      }
+    },
+    {
+      "id": "G03",
+      "req_id": "REQ-03",
+      "title": "Manual harvest (+14) stone/water & passive dew_tower generation",
+      "passed": true,
+      "details": {
+        "dStone": 14,
+        "dWater": 13,
+        "wGain5s": 18
+      }
+    },
+    {
+      "id": "G04",
+      "req_id": "REQ-04",
+      "title": "All 4 structures place & demolish (X) refunds 50%",
+      "passed": true,
+      "details": {
+        "structuresByType": {
+          "dew_tower": 1,
+          "wind_turbine": 1,
+          "windbreak_wall": 1,
+          "eco_purifier": 1
+        },
+        "demolishStoneRefund": 22
+      }
+    },
+    {
+      "id": "G05",
+      "req_id": "REQ-05",
+      "title": "Power deficit halves output (-50%) & wind_turbine restores 100%",
+      "passed": true,
+      "details": {
+        "defGain5s": 6,
+        "powGain5s": 12
+      }
+    },
+    {
+      "id": "G06",
+      "req_id": "REQ-06",
+      "title": "Clear Sky <-> Dust Storm lighting shift & storm wear",
+      "passed": true,
+      "details": {
+        "weather": "storm",
+        "clearStormPixelDiff": 0.9632,
+        "shieldedCoreLoss5s": 16.3
+      }
+    },
+    {
+      "id": "G07",
+      "req_id": "REQ-07",
+      "title": "Windbreak Wall shields Core & nearby structures (-60% wear)",
+      "passed": true,
+      "details": {
+        "coreShielded": true,
+        "shieldedStructureCount": 1,
+        "shieldedCoreLoss5s": 16.3
+      }
+    },
+    {
+      "id": "G08",
+      "req_id": "REQ-08",
+      "title": "Repair (F key) deducts {10S, 5W} and restores durability",
+      "passed": true,
+      "details": {
+        "hpPreRep": 381.3,
+        "hpPostRep": 400,
+        "stoneCost": 10
+      }
+    },
+    {
+      "id": "G09",
+      "req_id": "REQ-09",
+      "title": "Cycle 3 Eco-Dome reaching 100% triggers victory state",
+      "passed": true,
+      "details": {
+        "phase": "victory",
+        "cycle": 3,
+        "domeProgress": 100
+      }
+    },
+    {
+      "id": "G10",
+      "req_id": "REQ-10",
+      "title": "Core HP reaching 0 triggers defeat state",
+      "passed": true,
+      "details": {
+        "phase": "defeat",
+        "defeatReason": "core_collapsed",
+        "coreHp": 0
+      }
+    },
+    {
+      "id": "G11",
+      "req_id": "REQ-11",
+      "title": "Restart (R key) cleanly resets all state to Cycle 1 defaults",
+      "passed": true,
+      "details": {
+        "phase": "playing",
+        "cycle": 1,
+        "coreHp": 400,
+        "domeProgress": 0,
+        "structureCount": 0
+      }
+    },
+    {
+      "id": "G12",
+      "req_id": "REQ-12",
+      "title": "Web Audio procedural synth mute toggle (M key) with 0 exceptions",
+      "passed": true,
+      "details": {
+        "muteCycle": [
+          false,
+          true,
+          false
+        ]
+      }
+    }
+  ]
+}

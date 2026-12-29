@@ -1,0 +1,62 @@
+{
+  "dew_tower": {
+    "type": "dew_tower",
+    "hotkey": "1",
+    "label": "Dew Tower",
+    "labelZh": "集露水塔",
+    "cost": { "stone": 25, "water": 0 },
+    "maxHp": 110,
+    "powerSupplyClear": 0,
+    "powerSupplyStorm": 0,
+    "powerDemand": 2,
+    "waterPerSec": 3.6,
+    "waterPerSecSpringBoost": 4.8,
+    "shieldRadius": 0,
+    "domeProgressPerSec": 0
+  },
+  "wind_turbine": {
+    "type": "wind_turbine",
+    "hotkey": "2",
+    "label": "Wind Turbine",
+    "labelZh": "风力涡轮",
+    "cost": { "stone": 30, "water": 10 },
+    "maxHp": 100,
+    "powerSupplyClear": 5,
+    "powerSupplyStorm": 7,
+    "powerDemand": 0,
+    "waterPerSec": 0,
+    "waterPerSecSpringBoost": 0,
+    "shieldRadius": 0,
+    "domeProgressPerSec": 0
+  },
+  "windbreak_wall": {
+    "type": "windbreak_wall",
+    "hotkey": "3",
+    "label": "Windbreak Wall",
+    "labelZh": "护风屏障墙",
+    "cost": { "stone": 20, "water": 0 },
+    "maxHp": 220,
+    "powerSupplyClear": 0,
+    "powerSupplyStorm": 0,
+    "powerDemand": 0,
+    "waterPerSec": 0,
+    "waterPerSecSpringBoost": 0,
+    "shieldRadius": 3.0,
+    "domeProgressPerSec": 0
+  },
+  "eco_purifier": {
+    "type": "eco_purifier",
+    "hotkey": "4",
+    "label": "Eco Purifier",
+    "labelZh": "生态净化节点",
+    "cost": { "stone": 45, "water": 25 },
+    "maxHp": 140,
+    "powerSupplyClear": 0,
+    "powerSupplyStorm": 0,
+    "powerDemand": 3,
+    "waterPerSec": 0,
+    "waterPerSecSpringBoost": 0,
+    "shieldRadius": 0,
+    "domeProgressPerSec": 2.4
+  }
+}

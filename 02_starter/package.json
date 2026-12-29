@@ -1,0 +1,20 @@
+{
+  "name": "skyward-oasis-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Runnable Three.js v0.170 starter scaffold for Skyward Oasis: Cloudstead",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0"
+  }
+}

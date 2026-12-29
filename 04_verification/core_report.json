@@ -1,0 +1,124 @@
+{
+  "suite": "Skyward Oasis: Cloudstead Core Simulation (60Hz Deterministic)",
+  "order_id": "15275",
+  "node_version": "v22.23.5",
+  "timestamp": "2026-12-29T07:36:09.941Z",
+  "passed": 9,
+  "total": 9,
+  "all_passed": true,
+  "results": [
+    {
+      "id": "T01",
+      "req_id": "REQ-03",
+      "title": "Manual +14 harvest on stone_outcrop/dew_spring and passive dew_tower water generation",
+      "passed": true,
+      "duration_ms": 4,
+      "metrics": {
+        "manualStoneGain": 14,
+        "manualWaterGain": 14,
+        "netWaterGain5s": 18
+      }
+    },
+    {
+      "id": "T02",
+      "req_id": "REQ-04",
+      "title": "All 4 structures placement, occupancy validation, and 50% demolish refund",
+      "passed": true,
+      "duration_ms": 1,
+      "metrics": {
+        "placedTypes": 4,
+        "demolishRefundStone": 22,
+        "demolishRefundWater": 12
+      }
+    },
+    {
+      "id": "T03",
+      "req_id": "REQ-05",
+      "title": "Power deficit enforces exact -50% efficiency and wind_turbine restores 100%",
+      "passed": true,
+      "duration_ms": 4,
+      "metrics": {
+        "deficitGain5s": 6,
+        "fullGain5s": 12
+      }
+    },
+    {
+      "id": "T04",
+      "req_id": "REQ-06",
+      "title": "3-cycle Clear Sky <-> Dust Storm weather transitions and storm durability wear",
+      "passed": true,
+      "duration_ms": 3,
+      "metrics": {
+        "clearWear3s": 0,
+        "stormWear3s": 24,
+        "coreStormWear3s": 24
+      }
+    },
+    {
+      "id": "T05",
+      "req_id": "REQ-07",
+      "title": "Windbreak Wall shields structures & Core within radius 3.0 by exact 60% (-60% wear)",
+      "passed": true,
+      "duration_ms": 2,
+      "metrics": {
+        "unshieldedLoss5s": 40,
+        "shieldedLoss5s": 16,
+        "reductionPct": 60
+      }
+    },
+    {
+      "id": "T06",
+      "req_id": "REQ-08",
+      "title": "Repair deducts {10 stone, 5 water} and restores +60 structure HP and +80 core HP",
+      "passed": true,
+      "duration_ms": 2,
+      "metrics": {
+        "structureHpBefore": 60,
+        "structureHpAfter": 100,
+        "coreHpBefore": 360,
+        "coreHpAfter": 400
+      }
+    },
+    {
+      "id": "T07",
+      "req_id": "REQ-09",
+      "title": "Eco-Dome reaching 100% on Cycle 3 transitions phase to victory",
+      "passed": true,
+      "duration_ms": 9,
+      "metrics": {
+        "phase": "victory",
+        "cycle": 3,
+        "domeProgress": 100,
+        "coreHp": 396
+      }
+    },
+    {
+      "id": "T08",
+      "req_id": "REQ-10",
+      "title": "Both core collapse (coreHp=0) and 6s water depletion trigger defeat state",
+      "passed": true,
+      "duration_ms": 12,
+      "metrics": {
+        "caseA": "core_collapsed",
+        "caseB": "water_depleted",
+        "waterDepletedSec": 6
+      }
+    },
+    {
+      "id": "T09",
+      "req_id": "REQ-11",
+      "title": "Reset cleanly restores Cycle 1 defaults and clears all structures",
+      "passed": true,
+      "duration_ms": 2,
+      "metrics": {
+        "phase": "playing",
+        "cycle": 1,
+        "coreHp": 400,
+        "resources": {
+          "stone": 140,
+          "water": 100
+        }
+      }
+    }
+  ]
+}

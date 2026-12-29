@@ -1,0 +1,55 @@
+{
+  "gridSize": 16,
+  "tileSize": 1.0,
+  "centerOffset": 7.5,
+  "elevations": {
+    "outerRing": 0.0,
+    "midTerrace": 0.25,
+    "innerSanctuary": 0.5
+  },
+  "core": {
+    "tiles": [
+      { "tx": 7, "tz": 7 },
+      { "tx": 8, "tz": 7 },
+      { "tx": 7, "tz": 8 },
+      { "tx": 8, "tz": 8 }
+    ],
+    "maxHp": 400,
+    "basePowerSupply": 2,
+    "waterUpkeepClear": 1.2,
+    "waterUpkeepStorm": 2.4
+  },
+  "startingResources": {
+    "stone": 140,
+    "water": 100
+  },
+  "harvestAmount": 14,
+  "repair": {
+    "cost": { "stone": 10, "water": 5 },
+    "structureHeal": 60,
+    "coreHeal": 80
+  },
+  "demolishRefundRate": 0.5,
+  "weather": {
+    "totalCycles": 3,
+    "clearDurationSec": 20.0,
+    "stormDurationSec": 22.0,
+    "stormDamageByCycle": [8.0, 10.0, 12.0],
+    "shieldDamageMultiplier": 0.4,
+    "waterDepletionDefeatSec": 6.0
+  },
+  "deposits": [
+    { "type": "stone_outcrop", "tx": 4, "tz": 4 },
+    { "type": "stone_outcrop", "tx": 11, "tz": 4 },
+    { "type": "stone_outcrop", "tx": 4, "tz": 11 },
+    { "type": "stone_outcrop", "tx": 11, "tz": 11 },
+    { "type": "stone_outcrop", "tx": 2, "tz": 7 },
+    { "type": "stone_outcrop", "tx": 13, "tz": 8 },
+    { "type": "dew_spring", "tx": 5, "tz": 7 },
+    { "type": "dew_spring", "tx": 10, "tz": 8 },
+    { "type": "dew_spring", "tx": 7, "tz": 4 },
+    { "type": "dew_spring", "tx": 8, "tz": 11 },
+    { "type": "dew_spring", "tx": 3, "tz": 9 },
+    { "type": "dew_spring", "tx": 12, "tz": 6 }
+  ]
+}

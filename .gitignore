@@ -1,0 +1,8 @@
+node_modules/
+02_starter/dist/
+03_reference_solution/dist/
+03_reference_solution/dist-core/
+.DS_Store
+*.log
+.env
+.env.*

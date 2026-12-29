@@ -1,0 +1,22 @@
+{
+  "name": "skyward-oasis-cloudstead",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Skyward Oasis: Cloudstead — 3D Floating Island Survival & Base-Building Game (Three.js + TypeScript + Vite 6)",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "build:core": "tsc -p tsconfig.core.json",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "demolishRefundRate": 0.5,
+  "powerDeficitMultiplier": 0.5,
+  "repair": {
+    "cost": {
+      "stone": 10,
+      "water": 5
+    },
+    "structureHealHp": 60,
+    "coreHealHp": 80
+  },
+  "structures": {
+    "dew_tower": {
+      "id": "dew_tower",
+      "name": "集露水塔",
+      "hotkey": "1",
+      "cost": { "stone": 25, "water": 0 },
+      "maxHp": 110,
+      "powerSupply": 0,
+      "stormPowerSupply": 0,
+      "powerDemand": 2,
+      "waterPerSec": 3.6,
+      "springBonusWaterPerSec": 4.8,
+      "domeChargePerSec": 0,
+      "shieldRadius": 0,
+      "shieldDamageReduction": 0
+    },
+    "wind_turbine": {
+      "id": "wind_turbine",
+      "name": "风力涡轮",
+      "hotkey": "2",
+      "cost": { "stone": 30, "water": 10 },
+      "maxHp": 100,
+      "powerSupply": 5,
+      "stormPowerSupply": 7,
+      "powerDemand": 0,
+      "waterPerSec": 0,
+      "springBonusWaterPerSec": 0,
+      "domeChargePerSec": 0,
+      "shieldRadius": 0,
+      "shieldDamageReduction": 0
+    },
+    "windbreak_wall": {
+      "id": "windbreak_wall",
+      "name": "护风屏障墙",
+      "hotkey": "3",
+      "cost": { "stone": 20, "water": 0 },
+      "maxHp": 220,
+      "powerSupply": 0,
+      "stormPowerSupply": 0,
+      "powerDemand": 0,
+      "waterPerSec": 0,
+      "springBonusWaterPerSec": 0,
+      "domeChargePerSec": 0,
+      "shieldRadius": 3.0,
+      "shieldDamageReduction": 0.6
+    },
+    "eco_purifier": {
+      "id": "eco_purifier",
+      "name": "生态净化节点",
+      "hotkey": "4",
+      "cost": { "stone": 45, "water": 25 },
+      "maxHp": 140,
+      "powerSupply": 0,
+      "stormPowerSupply": 0,
+      "powerDemand": 3,
+      "waterPerSec": 0,
+      "springBonusWaterPerSec": 0,
+      "domeChargePerSec": 2.4,
+      "shieldRadius": 0,
+      "shieldDamageReduction": 0
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0.0",
+  "order_id": "15275",
+  "project_name": "Skyward Oasis: Cloudstead (浮空绿洲：云屿工坊)",
+  "verification_methodology": {
+    "core_suite": "Node 22 原生 ESM 确定性 60Hz OasisSim 逻辑单元测试 (test_core.mjs -> T01..T09)",
+    "e2e_suite": "零外部依赖 Node 22 无头 Chromium SwiftShader WebGL2 CDP E2E (test_e2e.mjs -> G01..G12)",
+    "scoring_model": "binary_yes_no",
+    "pass_threshold": "12/12 PASS (全部 12 项二元门禁均为 Yes)"
+  },
+  "evidence_artifacts": {
+    "core_report": "04_verification/core_report.json",
+    "e2e_report": "04_verification/e2e_report.json",
+    "playtest_plan": "04_verification/agent_playtest_plan.md",
+    "dev_log": "04_verification/dev_log.md"
+  },
+  "total_checks": 12,
+  "required_pass_count": 12,
+  "checks": [
+    {
+      "req_id": "REQ-01",
+      "e2e_check_id": "G01",
+      "core_test_id": null,
+      "scope": "browser_e2e_only",
+      "title": "Three.js v0.170 WebGL2 3D 浮空岛正常渲染与零错误运行",
+      "binary_question": "在 1280×720 无头 Chromium SwiftShader WebGL2 环境下，Three.js v0.170 3D 浮空岛场景是否渲染非空白画面（stdLum >= 12.0），且控制台/页面异常/网络失败/外部资源请求计数均为 0？",
+      "pass_criteria": [
+        "视口尺寸为 1280×720 且 WebGL2 Canvas 正常挂载绘制",
+        "截屏亮度标准差 stdLum >= 12.0（确认非黑屏/纯色空白）",
+        "consoleErrors === 0, pageErrors === 0, failedRequests === 0, externalRequests === 0"
+      ],
+      "verification_runner": "零外部依赖 Node 22 无头 Chromium SwiftShader WebGL2 CDP E2E"
+    },
+    {
+      "req_id": "REQ-02",
+      "e2e_check_id": "G02",
+      "core_test_id": null,
+      "scope": "browser_e2e_only",
+      "title": "3D Raycaster 格点绿/红悬停高亮与相机平移/旋转/缩放",
+      "binary_question": "鼠标悬停 16×16 浮空岛格点时 3D Raycaster 是否正确更新 hoveredTile 并高亮合法（绿）/非法（红）位置，且相机是否确定性响应 WASD 平移、Q/E 水平环绕旋转与滚轮缩放？",
+      "pass_criteria": [
+        "通过 CDP 鼠标移动至合法与非法（如中央核心）格点，window.__GAME_STATE__.hoveredTile 同步更新并触发绿/红预览状态",
+        "按下 WASD 后 camera.targetX / camera.targetZ 按预期变化",
+        "按下 Q/E 后 camera.yaw 发生确定性偏转，滚动鼠标滚轮后 camera.zoom 发生确定性变化"
+      ],
+      "verification_runner": "零外部依赖 Node 22 无头 Chromium SwiftShader WebGL2 CDP E2E"
+    },
+    {
+      "req_id": "REQ-03",
+      "e2e_check_id": "G03",
+      "core_test_id": "T01",
+      "scope": "core_and_e2e",
+      "title": "资源点手动采集 (+14) 与集露水塔被动产水",
+      "binary_question": "在采集模式（Escape）下点击 stone_outcrop 与 dew_spring 节点是否分别确定性增加 +14 浮石与 +14 净水，且建造 dew_tower 后是否持续被动产出净水（临近 dew_spring 时加成至 +4.8/s，基础 +3.6/s）？",
+      "pass_criteria": [
+        "Escape 切换至采集模式后点击 stone_outcrop，resources.stone 精确增加 +14",
+        "点击 dew_spring，resources.water 精确增加 +14",
+        "放置 dew_tower 后推进模拟帧，净水净产率符合基础 +3.6/s 或邻接 dew_spring +4.8/s（扣除中枢基础耗水 -1.2/s）"
+      ],
+      "verification_runner": "Node 22 OasisSim 核心单测 (T01) + 零外部依赖 Node 22 无头 Chromium SwiftShader WebGL2 CDP E2E (G03)"
+    },
+    {
+      "req_id": "REQ-04",
+      "e2e_check_id": "G04",
+      "core_test_id": "T02",
+      "scope": "core_and_e2e",
+      "title": "四类建筑完整建造、占位与拆除 50% 返还",
+      "binary_question": "四类建筑（dew_tower、wind_turbine、windbreak_wall、eco_purifier）是否均支持成本扣除与格点占位建造，且选中后按 X 键或点击拆除按钮是否释放格点并精确返还 50%（Math.floor(cost * 0.5)）浮石与净水？",
+      "pass_criteria": [
+        "1-4 热键或 HUD 面板分别成功建造 dew_tower (25/0)、wind_turbine (30/10)、windbreak_wall (20/0)、eco_purifier (45/25)",
+        "重复在已占用格点建造被拒绝并记录 lastRejectionReason",
+        "选中建筑执行拆除（X）后 structureCount 减 1、原格点可重新建造，且浮石与净水精确增加 Math.floor(cost * 0.5)"
+      ],
+      "verification_runner": "Node 22 OasisSim 核心单测 (T02) + 零外部依赖 Node 22 无头 Chromium SwiftShader WebGL2 CDP E2E (G04)"
+    },
+    {
+      "req_id": "REQ-05",
+      "e2e_check_id": "G05",
+      "core_test_id": "T03",
+      "scope": "core_and_e2e",
+      "title": "电力短缺 (-50% 惩罚) 与风力涡轮恢复满效率",
+      "binary_question": "当 powerSupply < powerDemand（powerDeficit === true）时，dew_tower 与 eco_purifier 的产水与生态穹顶充能效率是否精确衰减 50%（0.5×）；补充建造 wind_turbine 使电力充足后，效率是否立即恢复 1.0× 且 powerDeficit === false？",
+      "pass_criteria": [
+        "超载触发 powerDeficit === true 时，dew_tower 产水速率减半、eco_purifier 穹顶充能由 +2.4%/s 降至 +1.2%/s",
+        "建造 wind_turbine（晴空 +5 / 沙暴 +7 电力）后 powerSupply >= powerDemand 且 powerDeficit === false",
+        "电力恢复后 dew_tower 与 eco_purifier 速率恢复至 1.0×"
+      ],
+      "verification_runner": "Node 22 OasisSim 核心单测 (T03) + 零外部依赖 Node 22 无头 Chromium SwiftShader WebGL2 CDP E2E (G05)"
+    },
+    {
+      "req_id": "REQ-06",
+      "e2e_check_id": "G06",
+      "core_test_id": "T04",
+      "scope": "core_and_e2e",
+      "title": "三周期晴空 <-> 沙暴切换、画面氛围变化与无遮挡侵蚀",
+      "binary_question": "天气系统是否按三周期晴空（20s）<-> 沙暴（22s）正确切换，在沙暴期间产生可量化的 Canvas 视觉/光照变化，并对无屏障保护的建筑与中央生态中枢施加按周期递增（8 / 10 / 12 HP/s）的耐久侵蚀？",
+      "pass_criteria": [
+        "weather 状态在 'clear' (stormIntensity=0) 与 'storm' (stormIntensity=1.0) 间按周期正确轮转，净水消耗由 1.2/s 增至 2.4/s",
+        "CDP 截屏对比晴空与沙暴帧存在可量化的像素/色彩视觉差异",
+        "沙暴期间无护风遮挡的建筑与中央核心按周期受到 8 / 10 / 12 HP/s 耐久损耗，耐久归零的建筑从网格移除"
+      ],
+      "verification_runner": "Node 22 OasisSim 核心单测 (T04) + 零外部依赖 Node 22 无头 Chromium SwiftShader WebGL2 CDP E2E (G06)"
+    },
+    {
+      "req_id": "REQ-07",
+      "e2e_check_id": "G07",
+      "core_test_id": "T05",
+      "scope": "core_and_e2e",
+      "title": "护风屏障墙 3.0 格半径精确 60% 减伤",
+      "binary_question": "完好的 windbreak_wall 是否覆盖半径 3.0 格内的所有建筑与中央生态中枢（标记 shielded: true / coreShielded: true），并将沙暴耐久侵蚀精确降低 60%（仅承受 ×0.40 伤害，即 3.2 / 4.0 / 4.8 HP/s）？",
+      "pass_criteria": [
+        "距离 windbreak_wall 3.0 格以内的建筑与中央核心处于受护状态（shieldedStructureCount > 0 / coreShielded === true）",
+        "同等沙暴时长下，受护目标所受耐久损耗精确等于无护目标损耗的 0.40 倍（60% 减伤）",
+        "超出 3.0 格半径的目标不享受减伤，承受全额 1.0× 沙暴侵蚀"
+      ],
+      "verification_runner": "Node 22 OasisSim 核心单测 (T05) + 零外部依赖 Node 22 无头 Chromium SwiftShader WebGL2 CDP E2E (G07)"
+    },
+    {
+      "req_id": "REQ-08",
+      "e2e_check_id": "G08",
+      "core_test_id": "T06",
+      "scope": "core_and_e2e",
+      "title": "维修机制 (F 键 / HUD 按钮) 消耗资源并恢复耐久",
+      "binary_question": "执行维修操作（F 键或 HUD 维修按钮）时，是否精确扣除 { stone: 10, water: 5 }，并为受损选中建筑恢复 +60 HP（或未选中建筑时为受损中央生态中枢恢复 +80 HP），且不超过各自 maxHp？",
+      "pass_criteria": [
+        "选中受损建筑按 F 键，扣除 10 浮石与 5 净水，建筑耐久提升 min(maxHp, hp + 60)",
+        "未选中建筑且核心受损时按 F 键，扣除 10 浮石与 5 净水，coreHp 提升 min(coreMaxHp, coreHp + 80)",
+        "满耐久或资源不足时拒绝维修且不错误扣费"
+      ],
+      "verification_runner": "Node 22 OasisSim 核心单测 (T06) + 零外部依赖 Node 22 无头 Chromium SwiftShader WebGL2 CDP E2E (G08)"
+    },
+    {
+      "req_id": "REQ-09",
+      "e2e_check_id": "G09",
+      "core_test_id": "T07",
+      "scope": "core_and_e2e",
+      "title": "生态穹顶 100% 充能并达第 3 周期触发胜利",
+      "binary_question": "当 eco_purifier 将 domeProgress 充能至 100% 且满足周期条件（cycle >= 3 或 stormsSurvived >= 3）时，游戏阶段 phase 是否确定性切换至 'victory' 且 domeProgress 锁定在 100？",
+      "pass_criteria": [
+        "第 3 周期前即使 domeProgress 到达 100 仍保持封顶等待三周期沙暴历练（或于第 3 周期/度过 3 次沙暴时触发）",
+        "满足 domeProgress >= 100 && (cycle >= 3 || stormsSurvived >= 3) 时 phase === 'victory'",
+        "HUD 明确呈现胜利结算界面并支持重新开始"
+      ],
+      "verification_runner": "Node 22 OasisSim 核心单测 (T07) + 零外部依赖 Node 22 无头 Chromium SwiftShader WebGL2 CDP E2E (G09)"
+    },
+    {
+      "req_id": "REQ-10",
+      "e2e_check_id": "G10",
+      "core_test_id": "T08",
+      "scope": "core_and_e2e",
+      "title": "中枢坍塌或净水持续枯竭触发失败",
+      "binary_question": "当 coreHp <= 0（defeatReason = 'core_collapsed'）或净水维持为 0 连续达到 6.0 秒（waterDepletedSec >= 6.0，defeatReason = 'water_depleted'）时，游戏阶段 phase 是否确定性切换至 'defeat'？",
+      "pass_criteria": [
+        "coreHp 降至 <= 0 时 phase === 'defeat' 且 defeatReason === 'core_collapsed'",
+        "resources.water === 0 持续累积 waterDepletedSec >= 6.0 时 phase === 'defeat' 且 defeatReason === 'water_depleted'",
+        "净水恢复大于 0 后 waterDepletedSec 正常清零，避免误判失败"
+      ],
+      "verification_runner": "Node 22 OasisSim 核心单测 (T08) + 零外部依赖 Node 22 无头 Chromium SwiftShader WebGL2 CDP E2E (G10)"
+    },
+    {
+      "req_id": "REQ-11",
+      "e2e_check_id": "G11",
+      "core_test_id": "T09",
+      "scope": "core_and_e2e",
+      "title": "全局重置 (R 键 / HUD 按钮) 洁净还原初始状态",
+      "binary_question": "无论处于游玩中、胜利或失败阶段，按下 R 键或点击 HUD 重开按钮后，是否完整重置至第 1 周期晴空初始默认值且不残留旧建筑或旧状态？",
+      "pass_criteria": [
+        "重置后 phase === 'playing', defeatReason === null, cycle === 1, weather === 'clear', stormsSurvived === 0",
+        "coreHp === 400, domeProgress === 0, structureCount === 0, waterDepletedSec === 0",
+        "resources.stone === 140, resources.water === 100, powerSupply === 2, powerDemand === 0, powerDeficit === false"
+      ],
+      "verification_runner": "Node 22 OasisSim 核心单测 (T09) + 零外部依赖 Node 22 无头 Chromium SwiftShader WebGL2 CDP E2E (G11)"
+    },
+    {
+      "req_id": "REQ-12",
+      "e2e_check_id": "G12",
+      "core_test_id": null,
+      "scope": "browser_e2e_only",
+      "title": "程序化 Web Audio 合成器静音切换 (M 键 / HUD 按钮) 零异常",
+      "binary_question": "按下 M 键或点击 HUD 静音按钮是否能干净翻转 window.__GAME_STATE__.muted（false <-> true），且在无头 Chromium 环境下零 Web Audio 异常？",
+      "pass_criteria": [
+        "首次触发 M 键或静音按钮后 muted 状态精确翻转（如 false -> true），再次触发翻转回原状态",
+        "整个切换及交互音效触发过程中无任何 AudioContext / 未捕获异常抛出",
+        "不依赖任何外部音频文件或 CDN 资源"
+      ],
+      "verification_runner": "零外部依赖 Node 22 无头 Chromium SwiftShader WebGL2 CDP E2E"
+    }
+  ]
+}
